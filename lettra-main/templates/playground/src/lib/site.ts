@@ -13,18 +13,18 @@ export const siteUrl =
 
 export const absolute = (path: string) => new URL(path, siteUrl).toString()
 
-export const SITE_NAME = 'Lettra'
+export const SITE_NAME = 'Santoshi Hajare'
 export const PACKAGE_NAME = 'lettra'
-export const SITE_TITLE = 'Lettra · sharp MSDF text for Three.js WebGPU'
+export const SITE_TITLE = 'Santoshi Hajare · Developer & Creative Technologist'
 
 export const SITE_DESCRIPTION =
-  'Runtime MSDF text for Three.js WebGPURenderer + TSL. Baked atlas in, kerned layout and a composable node material out. No wasm, no shaper, sharp at any scale.'
+  'Portfolio of Santoshi Hajare — developer & creative technologist building AI-powered applications, agentic systems, interactive experiences and IoT projects.'
 
-export const REPO_URL = 'https://github.com/joyco-studio/lettra'
+export const REPO_URL = 'https://github.com/santoshi-hajare'
 export const README_URL = `${REPO_URL}#readme`
 export const ISSUES_URL = `${REPO_URL}/issues`
 export const NPM_URL = 'https://www.npmjs.com/package/lettra'
-export const ORG_NAME = 'JOYCO'
-export const ORG_URL = 'https://joyco.studio'
+export const ORG_NAME = 'Santoshi Hajare'
+export const ORG_URL = 'https://github.com/santoshi-hajare'
 export const LICENSE = 'MIT'
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Roboto_Mono } from 'next/font/google'
 import localFont from 'next/font/local'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from '@/lib/site'
+import { OWNER } from '@/content/portfolio'
 import './globals.css'
 
 const sectra = localFont({
@@ -53,7 +54,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sectra.variable} ${robotoMono.variable}`}>
-      <body className="bg-paper text-ink antialiased">{children}</body>
+      <body className="bg-paper text-ink antialiased">
+        {children}
+        <footer className="border-t border-ink-faint/20 py-6 text-center font-mono text-[10px] font-medium tracking-[0.02em] text-ink-faint">
+          © {new Date().getFullYear()} {OWNER.name} — {OWNER.title}. Built with WebGPU typography.
+        </footer>
+      </body>
     </html>
   )
 }

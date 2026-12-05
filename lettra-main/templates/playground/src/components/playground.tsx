@@ -17,6 +17,13 @@ import {
 import { Toc } from '@/components/toc'
 import { JoycoLogo } from '@/components/joyco-logo'
 import type { TocGroup } from '@/components/toc'
+import { About } from '@/components/portfolio/about'
+import { Contact } from '@/components/portfolio/contact'
+import { Experience } from '@/components/portfolio/experience'
+import { Hero } from '@/components/portfolio/hero'
+import { Stack } from '@/components/portfolio/stack'
+import { Works } from '@/components/portfolio/works'
+import { OWNER } from '@/content/portfolio'
 import {
   FamilyExample,
   LiquidExample,
@@ -35,30 +42,34 @@ const GROUPS: TocGroup[] = [
   {
     label: 'Contents',
     sections: [
-      { id: 'specimen', index: '01', label: 'Specimen' },
-      { id: 'family', index: '02', label: 'Families' },
-      { id: 'rich-text', index: '03', label: 'Rich text' },
-      { id: 'pipeline', index: '04', label: 'Pipeline' },
+      { id: 'about', index: '01', label: 'About' },
+      { id: 'works', index: '02', label: 'Works' },
+      { id: 'experience', index: '03', label: 'Experience' },
+      { id: 'stack', index: '04', label: 'Stack' },
+      { id: 'specimen', index: '05', label: 'Specimen' },
+      { id: 'family', index: '06', label: 'Families' },
+      { id: 'rich-text', index: '07', label: 'Rich text' },
+      { id: 'pipeline', index: '08', label: 'Pipeline' },
     ],
   },
   {
     label: 'Effects',
     id: 'effects',
     sections: [
-      { id: 'wipe', index: '05', label: 'Wipe' },
-      { id: 'scramble', index: '06', label: 'Scramble' },
+      { id: 'wipe', index: '09', label: 'Wipe' },
+      { id: 'scramble', index: '10', label: 'Scramble' },
     ],
   },
   {
     label: 'Composition',
     id: 'composition',
-    sections: [{ id: 'liquid', index: '07', label: 'Water writes' }],
+    sections: [{ id: 'liquid', index: '11', label: 'Water writes' }],
   },
   {
     label: 'Appendix',
     sections: [
-      { id: 'ecosystem', index: '08', label: 'Ecosystem' },
-      { id: 'colophon', index: '09', label: 'Colophon' },
+      { id: 'ecosystem', index: '12', label: 'Ecosystem' },
+      { id: 'contact', index: '13', label: 'Contact' },
     ],
   },
 ]
@@ -211,7 +222,7 @@ export default function Playground({
           <div className="ml-auto flex h-full w-full max-w-[280px] flex-col">
             <div className="flex flex-col items-start gap-2 pb-10">
               <img src="/brand/wordmark.svg" alt="Lettra®" className="h-[26px] w-auto [filter:brightness(0.32)]" />
-              <span className="font-mono text-[10px] tracking-[0.02em] text-ink-faint">v{version}</span>
+              <span className="font-mono text-[10px] tracking-[0.02em] text-ink-faint">{OWNER.name}</span>
             </div>
             <Toc groups={GROUPS} />
             <a
@@ -226,33 +237,33 @@ export default function Playground({
 
         {/* prose column + right rail */}
         <div className="grid min-w-0 grid-cols-1 gap-x-14 pb-28 lg:grid-cols-[minmax(0,580px)_minmax(0,460px)]">
-          {/* masthead */}
+          {/* masthead — portfolio hero */}
           <Row>
-            <div className="flex items-start gap-1 pt-14">
-              <h1 className="font-serif text-[32px] leading-[1.05] font-bold tracking-[-0.02em] text-ink">
-                Sharp text, baked flat
-              </h1>
-              <Caption>[webgpu]</Caption>
-            </div>
-
-            <Prose className="mt-7 text-[18px] leading-[1.35]">
-              Lettra renders live, kerned typography on the GPU from a font baked once into a multi-channel signed
-              distance field. No runtime shaper, no wasm: a few kilobytes of layout and a composable Three.js node
-              material, sharp at any scale and any angle.
-            </Prose>
+            <Hero />
             <Prose className="mt-4 text-[14px] text-[#6b6b6b]">
-              Every figure below is a WebGPU view that PortalGL keeps in sync with the page. Hit the{' '}
-              <span className="font-mono text-[12px]">{'</>'}</span> square on any figure to read its snippet.
+              This page is itself a demo of my medium of choice — live GPU typography, every figure rendered on the
+              graphics card. Hit the <span className="font-mono text-[12px]">{'</>'}</span> square on any figure to read
+              its snippet.
             </Prose>
-
-            <GettingStarted />
           </Row>
 
-          {/* fig. 01 — specimen */}
+          {/* fig. 01 — specimen, the hero visual */}
           <SpecimenExample stage={stage} />
 
           <SectionBreak />
+          <About />
+
+          <SectionBreak />
           {/* fig. 02 — families & variable weight */}
+          <Works />
+
+          <SectionBreak />
+          <Experience />
+
+          <SectionBreak />
+          <Stack />
+
+          <SectionBreak />
           <FamilyExample stage={stage} />
 
           <SectionBreak />
@@ -373,7 +384,10 @@ export default function Playground({
           </Row>
 
           <SectionBreak />
-          {/* 08 — colophon */}
+          <Contact />
+
+          <SectionBreak />
+          {/* colophon */}
           <Row id="colophon" className="pt-20">
             <div className="pb-10">
               <MetaTable />

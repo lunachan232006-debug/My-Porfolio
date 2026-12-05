@@ -1,16 +1,15 @@
 import type { Metadata } from 'next'
-import { absolute, README_URL, SITE_NAME } from '@/lib/site'
+import { absolute, SITE_NAME } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: `404 · ${SITE_NAME}`,
-  description: 'That page does not exist on this host. The Lettra homepage, llms.txt, and README are linked here.',
+  description: 'That page does not exist on this host. The homepage and contact links are here.',
 }
 
 const LINKS: [string, string, string][] = [
-  ['/', 'homepage', 'the live WebGPU specimen'],
+  ['/', 'homepage', 'portfolio, projects and contact'],
   ['/index.md', 'index.md', 'the same page as Markdown'],
-  ['/llms.txt', 'llms.txt', 'when to reach for Lettra, and how'],
-  [README_URL, 'readme', 'full API on GitHub'],
+  ['mailto:santoshi.hajare@example.com', 'email', 'the fastest way to reach me'],
 ]
 
 /** Branded 404. Agents asking for `text/markdown` never reach this: the proxy
@@ -28,8 +27,8 @@ export default function NotFound() {
       </div>
 
       <p className="mt-6 font-serif text-[16px] leading-[1.3] tracking-[0.01em] text-ink">
-        This URL has no page behind it. Lettra&apos;s site is a single document, so the homepage is almost certainly
-        what you wanted.
+        This URL has no page behind it. This site is a single page, so the homepage is almost certainly what you
+        wanted.
       </p>
 
       <table className="mt-10 w-full border-collapse">
@@ -51,8 +50,8 @@ export default function NotFound() {
       </table>
 
       <p className="mt-10 font-serif text-[14px] text-[#6b6b6b]">
-        Fetching this with <span className="font-mono text-[12.5px]">Accept: text/markdown</span> returns a Markdown 404
-        instead. Full index at <span className="font-mono text-[12.5px]">{absolute('/llms.txt')}</span>.
+        This site is a single page. The homepage lives at{' '}
+        <span className="font-mono text-[12.5px]">{absolute('/')}</span>.
       </p>
     </main>
   )
