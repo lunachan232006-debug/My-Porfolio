@@ -2,33 +2,34 @@
 
 ## Product intent & audience
 
-- Converting an imported existing website ("lettra" — a single-page docs/demo site for a Three.js TSL text-rendering library by Joyco Studio) into the owner's personal developer portfolio.
-- Strict content-customization task, NOT a redesign: the existing animations, scroll experience, and visuals are the foundation and must be preserved exactly.
-- Audience: visitors/recruiters viewing the owner's personal dev portfolio.
+- Transforming the imported "lettra" site (Three.js TSL text-rendering docs/playground by Joyco Studio) into Santoshi Hajare's personal developer portfolio. Strict preservation of original visuals/scroll/animation is the foundation; identity is built around it.
+- Audience: recruiters/visitors; goal is an intentional, immersive creative-technologist portfolio, not a generic template.
 
 ## Brand personality & voice
 
-- Inherited from source site: technical, precise, typography-driven, library-documentation tone — to be adapted to the owner's identity once personal details are supplied.
+- Identity: **Santoshi Hajare — Developer & Creative Technologist**. Tone: intersection of technology, creativity, experimentation; ambitious ideas → working products (AI apps, agentic systems, interactive experiences, IoT).
+- Inherited site voice: technical, precise, typography-driven, docs-style.
 
 ## Visual design & UX direction
 
-- Core experience (all preserved): Three.js/TSL GPU text figures, fluid-sim water effect, scroll-synced canvases, scramble/wipe text animations. No GSAP or Lenis present in the codebase.
-- Single-page docs-style layout: panels, control bars, figures, TOC, tables, colophon — no traditional portfolio sections (About/Projects/Experience/Skills/Contact) exist yet.
-- Established component vocabulary: `Row`, `Prose`, figure components — any new content should reuse these so it inherits identical look/scroll behavior.
-- Theme tokens/typography live in `src/app/globals.css`; brand marks in `src/components/joyco-logo.tsx` and `public/brand/*.svg`.
+- Preserved core: GPU text figures (specimen tilt, family weight, rich text, wipe, scramble, liquid water), scroll-synced canvases via PortalGL/`useGLView`, scramble/wipe animations. No GSAP/Lenis.
+- Established vocabulary to reuse: `Row`, `Prose`, `SectionTitle` (mono captions like `[about]`), `DemoTitle`, `CopyAction`, `SectionBreak`, plain table markup.
+- Hero visual = existing specimen figure (drag-to-tilt) with name/title/intro above it.
+- Theme tokens/typography in `src/app/globals.css` (frozen); prose column ~580px — keep project descriptions to 1–2 sentences.
 
 ## Decisions, constraints & rationale
 
-- Hard constraint: do not modify animation logic, scenes, layout, scroll, or interactions. Specific do-not-touch files: `src/gl/stage.ts`, `src/gl/views/*.ts`, `src/components/layout.tsx`, `src/components/examples.tsx`, `src/lib/snippets.ts`, `src/content/agent-prompt.ts`, `src/content/quickstart.ts`, `packages/*`, `src/app/globals.css`.
-- Animation preservation outweighs architectural improvements; no refactor for cleanliness, no new animation libraries, no CSS-animation replacements.
-- Safe-to-edit (content/identity): `src/lib/site.ts` (central identity: name, title, description, URLs), `src/app/layout.tsx` (metadata), `src/components/playground.tsx` (hero, intro, section copy, TOC, tables, footer links), `src/app/not-found.tsx`, `src/content/home.ts`, `src/content/errors.ts`, `llms.txt/route.ts`, `robots.ts`, `sitemap.ts`, `structured-data.ts`, brand logo files.
-- Text strings inside `src/gl/views/*.ts` (e.g. `family.ts` line 24) are swappable 1:1 constants; changing them alters rendered GPU figures but not logic — treat as content if needed, never restructure.
-- Audit-only first task completed; awaiting explicit user approval before any edits.
-- Two proposed paths for missing portfolio sections, user to choose: (a) repurpose existing sections' copy in place, or (b) add new sections reusing `Row`/`Prose`/figure components.
+- **Option B chosen**: add new portfolio sections (Hero, About, Selected Works, Experience & Achievements, Tech Stack, Contact) reusing existing components, integrated via minimal edits to `playground.tsx` (section insertion + TOC `GROUPS`).
+- Proposed new files (pending structure approval): `src/content/portfolio.ts` (single content source) + `src/components/portfolio/{hero,about,works,experience,stack,contact}.tsx`.
+- Minimal-edit files: `playground.tsx`, `src/lib/site.ts`, `src/app/layout.tsx`, `not-found.tsx`, `src/content/home.ts`, `src/content/errors.ts`, `llms.txt/route.ts`, `sitemap.ts`, `structured-data.ts`.
+- Do-not-touch (user-mandated): `src/gl/stage.ts`, `src/gl/views/*.ts` rendering logic, `examples.tsx`, `layout.tsx`, `packages/*`, `snippets.ts`, `quickstart.ts`, `agent-prompt.ts`, `globals.css`. No new animation libraries, no effect replacements, no timing/scroll/interaction changes.
+- Content data: projects CodeChrono (GenAI hackathon winner), Starto (agentic AI workspace), Trusha (algae air purification), PuCheck (IoT pollution monitoring), AgriSight (agtech). Achievements: TechVerse co-founder, 1st GDG GenAI Hackathon, 1st Design X UI/UX, 2nd Trae AI International Hackathon. Background: Electronics & Computer Engineering student. Contact: GitHub, LinkedIn, email.
+- Risks noted: longer page shifts scroll positions (PortalGL recompute mitigates); must preserve `SectionBreak` rhythm.
+- GPU text strings in `views/*.ts` remain 1:1-swappable constants only if needed; never restructure.
 
 ## Open questions & assumptions
 
-- Awaiting user's name/title and personal content (intro, projects, experience, skills, contact/social).
-- Which option the user picks for missing sections: (a) repurpose existing copy or (b) add new sections with existing components.
-- Whether GPU-rendered text strings in `src/gl/views/` count as editable content for the user (e.g. replacing "lettra" wordmark strings).
-- Assumption: user has approval authority over all content; no file edits until they confirm.
+- Awaiting user approval of the proposed section structure before any implementation.
+- Exact GitHub/LinkedIn URLs and email not yet provided (placeholders in `portfolio.ts` until supplied).
+- Whether to update GPU-rendered strings (e.g. "lettra" wordmark) for personal branding — unresolved; would be content-only 1:1 swaps.
+- Assumption: new sections slot between existing figures without altering figure order or registration.
